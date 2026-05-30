@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#06131f" />
+    <link rel="icon" href="data:," />
+    <title>LimoSight | Breath Limonene Visualization</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-panel" aria-label="LimoSight live breath visualization">
+        <div class="top-bar">
+          <div>
+            <p class="eyebrow">柠息显影</p>
+            <h1>LimoSight</h1>
+          </div>
+          <div class="device-pill" id="deviceStatus">
+            <span class="status-dot"></span>
+            Demo sensor
+          </div>
+        </div>
+
+        <div class="scene-wrap">
+          <canvas id="breathCloud" aria-label="Animated breath cloud visualization"></canvas>
+          <div class="cartridge">
+            <div class="mouthpiece"></div>
+            <div class="sensor-chip">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="glow-line"></div>
+          </div>
+          <div class="scan-overlay">
+            <span>LIVE CHEMICAL-TO-VISUAL SIGNAL</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <button id="startBtn" class="primary-btn" type="button">Start breath scan</button>
+          <button id="scenarioBtn" class="ghost-btn" type="button">Scenario: Normal</button>
+        </div>
+      </section>
+
+      <section class="result-grid">
+        <article class="card score-card">
+          <div class="card-header">
+            <span>Metabolic visibility</span>
+            <strong id="scanState">Ready</strong>
+          </div>
+          <div class="ring-wrap">
+            <canvas id="riskRing" width="240" height="240" aria-label="Liver metabolism risk ring"></canvas>
+            <div class="ring-text">
+              <span id="riskLabel">Not scanned</span>
+              <strong id="riskScore">--</strong>
+              <small>screening score</small>
+            </div>
+          </div>
+          <div class="metric-strip">
+            <div>
+              <span id="limoneneLevel">--</span>
+              <small>Limonene</small>
+            </div>
+            <div>
+              <span id="confidence">--</span>
+              <small>Confidence</small>
+            </div>
+            <div>
+              <span id="decayLabel">--</span>
+              <small>Decay</small>
+            </div>
+          </div>
+        </article>
+
+        <article class="card heatmap-card">
+          <div class="card-header">
+            <span>Breath fingerprint image</span>
+            <strong id="timeLabel">0.0s</strong>
+          </div>
+          <canvas id="heatmap" aria-label="Dynamic breath fingerprint heatmap"></canvas>
+          <div class="axis-labels">
+            <span>sensor type</span>
+            <span>time after exhalation</span>
+          </div>
+        </article>
+
+        <article class="card explanation-card">
+          <div class="card-header">
+            <span>AI overlay</span>
+            <strong id="aiClass">Awaiting signal</strong>
+          </div>
+          <div class="bars" id="sensorBars"></div>
+          <p id="explanationText">
+            Blow into the cartridge to generate a dynamic VOC fingerprint. This demo visualizes sensor-array patterns and does not diagnose disease.
+          </p>
+        </article>
+
+        <article class="card challenge-card">
+          <div class="card-header">
+            <span>Challenge comparison</span>
+            <strong id="clearanceTag">Baseline</strong>
+          </div>
+          <div class="comparison-plot" aria-label="Before and after limonene challenge comparison">
+            <div class="plot-column">
+              <div class="plot-bar baseline" id="baselineBar"></div>
+              <span>before</span>
+            </div>
+            <div class="plot-column">
+              <div class="plot-bar peak" id="peakBar"></div>
+              <span>peak</span>
+            </div>
+            <div class="plot-column">
+              <div class="plot-bar after" id="afterBar"></div>
+              <span>after 10s</span>
+            </div>
+          </div>
+          <div class="clearance-line">
+            <span>Clearance curve</span>
+            <strong id="clearanceText">waiting for scan</strong>
+          </div>
+        </article>
+
+        <article class="card protocol-card">
+          <div class="card-header">
+            <span>Scientific guardrails</span>
+            <strong>Real data replay</strong>
+          </div>
+          <ul>
+            <li>Replay traces are exported from the `data_0110` sensor-response CSV set.</li>
+            <li>Limonene can be affected by citrus intake, perfume, and ambient air.</li>
+            <li>High breath humidity must be compensated by sensors and algorithms.</li>
+            <li>This is an auxiliary screening concept, not a standalone diagnosis.</li>
+            <li>Clinical validation should compare against GC-MS/SIFT-MS and liver indicators.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <script src="./real-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
